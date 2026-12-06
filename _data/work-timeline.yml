@@ -208,6 +208,7 @@
   technologies: ["Pattern finding and matching", "Association rule mining"]
   position_x: 50
   position_y: 75
+  image: "../img/work-timeline/tcs_resolution_notes.jpg"
 
 - title: "Enterprise Revenue Prediction"
   description: "Revenue forecasting of company's hierarchical business units with ~91% accuracy"
@@ -229,6 +230,7 @@
   technologies: ["Recommendation Systems", "Cross-Sell", "Up-Sell", "Day 0 Sell"]
   position_x: 35
   position_y: 75
+  image: "../img/work-timeline/tcs_enterprise_sales.jpg"
 
 - title: "System Expert Assignment"
   description: "Given an IT system alert, automatically find the best L1/L2/L3 resolver and assign the task; done by performing multiple objective optimization, leading to reduction of overall MTTR by 30%"
@@ -250,6 +252,7 @@
   technologies: ["Graph reduction", "Subset finding", "Price optimization"]
   position_x: 45
   position_y: 45
+  image: "../img/work-timeline/tcs_pricing.jpg"
 
 - title: "Root-Cause Analysis"
   description: "Incident management on structural graph of the enterprise to identify correct root cause for a system level event"
@@ -260,6 +263,7 @@
   technologies: ["Correlation vs Causality", "Graph traversal", "Multi-modal analysis"]
   position_x: 55
   position_y: 35
+  image: "../img/work-timeline/tcs_root_cause.jpg"
 
 - title: "What-If Analysis"
   description: "Model causality graph of an enterprise to perform intervention on behavior of services and ask counterfactual business analysis questions"
@@ -270,6 +274,7 @@
   technologies: ["Product Behavior Simulation", "Confounding analysis", "Prediction"]
   position_x: 40
   position_y: 25
+  image: "../img/work-timeline/tcs_what_if.jpg"
 
 - title: "Business Card Reader"
   description: "OCR engine to extract entities from multilingual business cards for ultra-fast personnel contact onboarding"
@@ -280,6 +285,7 @@
   technologies: ["Optical Character Recognition", "NER", "Validity check"]
   position_x: 55
   position_y: 95
+  image: "../img/work-timeline/tcs_business_card.jpg"
 
 - title: "Math Formula Recognition"
   description: "Extract handwritten math expressions from documents for fast digitalization and education purposes"
@@ -290,6 +296,7 @@
   technologies: ["Optical Character Recognition", "LaTeX n-gram model"]
   position_x: 45
   position_y: 65
+  image: "../img/work-timeline/tcs_math_formula.jpg"
 
 - title: "FAQ Chatbot"
   description: "Virtual assistant for project's flagship solution that increased daily impressions by 10% and reduced human intervention by 40%"
@@ -322,6 +329,7 @@
   technologies: ["NER", "Social media scraper", "Trend forecasting", "Sentiment", "Tones"]
   position_x: 90
   position_y: 85
+  image: "../img/work-timeline/algo_social_media.jpg"
 
 - title: "IoT Speech Recognition Engine"
   description: "Design and developed IoT Speech Recognition engine in Indian languages and deployed it on low-power hardware as a low-cost solution for the rural population"
