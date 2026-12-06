@@ -10,7 +10,7 @@ weight: 5
 
 <div class="about-intro">
   <p class="lead text-center">
-    This is Mohit. I have 9+ years of experience in AI/ML, actively contributing across <strong class="domain-highlight">professional</strong>, <strong class="domain-highlight">academic</strong>, and <strong class="domain-highlight">personal</strong> domains.
+    This is Mohit. I have 10+ years of experience in AI/ML, actively contributing across <strong class="domain-highlight">professional</strong>, <strong class="domain-highlight">academic</strong>, and <strong class="domain-highlight">personal</strong> domains.
   </p>
 </div>
 
