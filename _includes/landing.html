@@ -44,7 +44,8 @@
   <header class="block-head"><h2>Career</h2></header>
   <ol class="career">
     {%- for t in site.data.timeline -%}
-    <li>
+    <li{% if t.to == "Present" %} class="now"{% endif %}>
+      <span class="career-node" aria-hidden="true"></span>
       <div class="career-when">{{ t.from }} – {{ t.to }}</div>
       <div class="career-what"><h3>{{ t.title }}</h3><p>{{ t.description }}</p></div>
     </li>

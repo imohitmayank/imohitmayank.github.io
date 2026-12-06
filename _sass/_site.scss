@@ -103,7 +103,17 @@ a.card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:va
 
 /* career */
 .career{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
-.career li{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.career li{position:relative;display:grid;grid-template-columns:28px 200px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+/* progression rail: a line linking every role, with a node per role (current role filled and glowing) */
+.career li::before{content:"";position:absolute;left:13px;top:0;bottom:-1px;width:2px;background:var(--line-2)}
+.career li.now::before{background:linear-gradient(var(--accent),var(--line-2))}
+.career li:first-child::before{top:30px}
+.career li:last-child::before{bottom:auto;height:30px}
+.career li:only-child::before{display:none}
+.career-node{position:relative;z-index:1;justify-self:center;margin-top:5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--line-2)}
+.career li.now .career-node{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px var(--accent-soft);animation:career-pulse 2.4s ease-out infinite}
+.career li.now h3{color:var(--accent)}
+@keyframes career-pulse{0%{box-shadow:0 0 0 0 var(--accent-soft)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .career-when{font:500 13.5px/1.7 var(--mono);color:var(--faint)}
 .career h3{margin:0 0 4px;font-size:17px;font-weight:650;letter-spacing:-.01em}
 .career p{margin:0;color:var(--muted);font-size:15px}
@@ -142,39 +152,13 @@ a.card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:va
 .media{background:var(--surface-2);border-bottom:1px solid var(--line);max-height:230px;overflow:hidden}
 .media img,.media video{width:100%;height:230px;object-fit:cover;object-position:top}
 
-/* prose + about */
+/* prose */
 .prose{max-width:760px;margin:0 auto;padding:56px 0}
 .prose h1{font-size:40px;letter-spacing:-.03em;margin:0 0 .4em}
 .prose h2{font-size:26px;letter-spacing:-.02em;margin:1.6em 0 .6em}
 .prose a{color:var(--accent)}
 .prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
-.about-grid{display:grid;grid-template-columns:280px 1fr;gap:56px;padding:56px 0;align-items:start}
-.about-side{position:sticky;top:96px}
-.about-avatar{width:120px;height:120px;border-radius:24px;object-fit:cover;object-position:30% 40%;border:1px solid var(--line-2)}
-.about-name{margin:18px 0 2px;font-size:26px;letter-spacing:-.02em}
-.about-role{margin:0 0 18px;color:var(--muted)}
-.side-actions{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
-.side-actions .btn{justify-content:center}
-.about-body{margin:0;padding:0;max-width:none}
-.about-body h1{display:none}
-.about-body br{display:none}
-.about-intro{padding:26px 28px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow)}
-.about-intro .lead{margin:0;font-size:20px;line-height:1.55;text-align:left!important;color:var(--text)}
-.domain-highlight{color:var(--accent);font-weight:650}
-.professional-section,.academic-section,.personal-section{margin:0;padding:6px 0}
-.section-header h3{margin:0 0 14px;font:600 12.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
-.styled-list,.nested-list{margin:0;padding:0;list-style:none}
-.styled-list>li{padding:16px 0;border-top:1px solid var(--line);color:var(--muted)}
-.styled-list>li strong:first-child{color:var(--text)}
-.nested-list{margin-top:12px;display:grid;gap:8px}
-.nested-list li{position:relative;padding:10px 14px 10px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14.5px}
-.nested-list li::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--accent)}
-.cta-section,.connect-section{padding:22px;border:1px dashed var(--line-2);border-radius:var(--r);text-align:center;color:var(--muted)}
-.cta-section p,.connect-section p{margin:6px 0}
-.text-center{text-align:center}.mb-3{margin-bottom:1rem}.mb-0{margin:0}
-.resume-viewer-container{height:90vh;background:var(--surface-2)}
-.resume-viewer-container iframe{width:100%;height:100%;border:0}
-.about-body h2{margin-top:8px}
+.text-center{text-align:center}
 
 /* footer */
 .foot{margin-top:120px;border-top:1px solid var(--line)}
@@ -194,10 +178,9 @@ a.card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:va
   .facts{grid-template-columns:repeat(2,1fr)}.facts div{border-bottom:1px solid var(--line)}
   .g3,.g4{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr;gap:40px}
   .work-layout{grid-template-columns:1fr}.rail{display:none}
-  .about-grid{grid-template-columns:1fr;gap:32px}.about-side{position:static}
 }
 @media (max-width:640px){
-  .g2,.g3,.g4{grid-template-columns:1fr}.career li{grid-template-columns:1fr;gap:6px}
+  .g2,.g3,.g4{grid-template-columns:1fr}.career li{grid-template-columns:28px 1fr;column-gap:12px;row-gap:6px}.career-node{grid-row:1/3}.career-when,.career-what{grid-column:2}
   .facts{grid-template-columns:1fr 1fr}.facts div:last-child{grid-column:1/-1;border-bottom:0}.block{margin-top:64px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}}
