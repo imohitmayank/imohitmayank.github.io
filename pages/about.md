@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: about
 title: Me
 permalink: /about/
 weight: 5
@@ -99,37 +99,27 @@ weight: 5
 
 ## Resume
 
-<div class="container-fluid p-0 resume-fullpage">
-  <div class="row no-gutters">
-    <div class="col-12">
-      <div class="d-flex justify-content-between align-items-center p-3 resume-header border-bottom">
-        <h4 class="mb-0 resume-title">
-          <i class="fas fa-file-pdf text-danger me-2"></i>My Resume
-        </h4>
-        <div class="resume-actions">
-          <a href="../resume.pdf" target="_blank" class="btn btn-outline-primary btn-sm me-2">
-            <i class="fas fa-download"></i> Download PDF
-          </a>
-          <button class="btn btn-outline-secondary btn-sm" onclick="toggleFullscreen()">
-            <i class="fas fa-expand"></i> Fullscreen
-          </button>
-        </div>
-      </div>
-      <div class="resume-viewer-container">
-        <iframe 
-          id="resume-iframe"
-          src="../resume.pdf#toolbar=0&navpanes=0&scrollbar=1&statusbar=0&messages=0&scrollbar=1&view=FitH" 
-          width="100%" 
-          height="100%"
-          frameborder="0"
-          style="min-height: 90vh;"
-          title="Mohit Mayank Resume">
-          <p>Your browser does not support PDFs. 
-            <a href="../resume.pdf" target="_blank">Download the PDF</a> to view it.
-          </p>
-        </iframe>
-      </div>
+<div class="embed resume-fullpage">
+  <div class="embed-head resume-header">
+    <h4 class="resume-title">My Resume</h4>
+    <div class="resume-actions">
+      <a href="../resume.pdf" target="_blank" class="btn btn-sm">{% include ico.html n="download" %} Download PDF</a>
+      <button class="btn btn-sm" onclick="toggleFullscreen()">{% include ico.html n="expand" %} Fullscreen</button>
     </div>
+  </div>
+  <div class="resume-viewer-container">
+    <iframe 
+      id="resume-iframe"
+      src="../resume.pdf#toolbar=0&navpanes=0&scrollbar=1&statusbar=0&messages=0&scrollbar=1&view=FitH" 
+      width="100%" 
+      height="100%"
+      frameborder="0"
+      style="min-height: 90vh;"
+      title="Mohit Mayank Resume">
+      <p>Your browser does not support PDFs. 
+        <a href="../resume.pdf" target="_blank">Download the PDF</a> to view it.
+      </p>
+    </iframe>
   </div>
 </div>
 

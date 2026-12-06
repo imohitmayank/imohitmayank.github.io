@@ -1,55 +1,38 @@
-<!-- Remote Projects JS -->
+<header class="page-head">
+  <h1>Research</h1>
+  <p>Papers and publications</p>
+</header>
+
+{%- comment -%} Remote (GitHub) projects, if a page lists any in `remote_projects` {%- endcomment -%}
+{%- if page.remote_projects -%}
 <script src="{{ '/assets/js/remote-projects.js' | relative_url }}"></script>
+{%- for remote_project in page.remote_projects -%}
+  {%- for repo in site.github.public_repositories -%}
+    {%- if remote_project == repo.name -%}{%- assign project = repo -%}{%- endif -%}
+  {%- endfor -%}
+  {%- assign project_type = "remote" -%}
+  {%- assign project_id   = project.name -%}
+  {%- assign project_img  = false -%}
+  {%- assign project_name = project.name | replace: '-', ' ' | capitalize -%}
+  {%- assign project_desc = project.description -%}
+  {%- assign project_url  = project.html_url -%}
+  {%- assign project_tools = nil -%}
+  {% include research/project-card.html %}
+  <script>get_tools("{{ site.github.owner_name }}/{{ remote_project }}")</script>
+{%- endfor -%}
+{%- endif -%}
 
-<div class="card-columns m-3 mt-5">
-
-  <!-- Remote Projects -->
-  {% for remote_project in page.remote_projects %}
-
-    {%- for repo in site.github.public_repositories -%}
-      {%- if remote_project == repo.name -%}
-        {%- assign project = repo -%}
-      {%- endif -%}
-    {%- endfor -%}
-
-    {%- assign words = project.name | split: '-' -%}
-    {%- capture titlecase -%}
-      {%- for word in words -%}
-        {{ word | capitalize | append: ' ' }}
-      {%- endfor -%}
-    {%- endcapture -%}
-
-    {%- assign project_type = "remote" -%}
-    {%- assign project_id   = project.name -%}
-    {%- assign project_img  = false -%}
-    {%- assign project_name = titlecase | strip -%}
-    {%- assign project_desc = project.description -%}
-    {%- assign project_url  = project.html_url -%}
-
-    {% include research/project-card.html %}
-
-    <script>get_tools("{{ site.github.owner_name }}/{{ remote_project }}")</script>
-
-  {% endfor %}
-
-  <!-- Local Projects -->
-  {% for project in site.research %}
-
-    {%- assign project_type  = "local" -%}
-    {%- assign project_id    = project.name | slugify -%}
-    {%- assign project_img   = project.image -%}
-    {%- assign project_name  = project.name -%}
-    {%- assign project_desc  = project.description -%}
-    {%- assign project_tools = project.tools -%}
-
-    {%- if project.external_url -%}
-      {%- assign project_url = project.external_url -%}
-    {%- else -%}
-      {%- assign project_url = project.url | relative_url -%}
-    {%- endif -%}
-
-    {% include research/project-card.html %}
-
-  {% endfor %}
-
-</div>
+{%- for project in site.research -%}
+  {%- assign project_type  = "local" -%}
+  {%- assign project_id    = project.name | slugify -%}
+  {%- assign project_img   = project.image -%}
+  {%- assign project_name  = project.name -%}
+  {%- assign project_desc  = project.description -%}
+  {%- assign project_tools = project.tools -%}
+  {%- if project.external_url -%}
+    {%- assign project_url = project.external_url -%}
+  {%- else -%}
+    {%- assign project_url = project.url | relative_url -%}
+  {%- endif -%}
+  {% include research/project-card.html %}
+{%- endfor -%}

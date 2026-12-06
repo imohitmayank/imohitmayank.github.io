@@ -1,159 +1,45 @@
-<div class="work-timeline-container">
-  <!-- Header Section -->
-  <div class="work-header">
-    <h1 class="work-title">Work</h1>
-    <p class="work-subtitle">A chronological timeline of my career milestones and projects</p>
-  </div>
-
-  <!-- Timeline -->
-  <div class="timeline-wrapper">
-    
-    {% assign grouped_projects = site.data.work-timeline | group_by: 'company' %}
-    {% assign sorted_companies = site.data.company-info | sort: 'order' %}
-    
-    {% for company_info in sorted_companies %}
-      {% assign company_projects = grouped_projects | where: 'name', company_info.name | first %}
-      {% if company_projects %}
-        <div class="timeline-company-group {{ company_info.name | downcase | replace: ' ', '' | replace: '.', '' | replace: '-', '' }}">
-          <div class="company-header">
-            <div class="company-info">
-              <h3 class="company-name">{{ company_info.name }}</h3>
-              <span class="company-designation">{{ company_info.designation }}</span>
+{%- assign grouped = site.data.work-timeline | group_by: 'company' -%}
+{%- assign companies = site.data.company-info | sort: 'order' -%}
+<header class="page-head">
+  <h1>Work</h1>
+  <p>A chronological timeline of my career milestones and projects</p>
+</header>
+<div class="work-layout">
+  <nav class="rail" aria-label="Companies">
+    {%- for c in companies -%}
+    <a href="#{{ c.name | slugify }}"><b>{{ c.name }}</b><span>{{ c.period }}</span></a>
+    {%- endfor -%}
+  </nav>
+  <div class="work-main">
+    {%- for c in companies -%}
+      {%- assign g = grouped | where: 'name', c.name | first -%}
+      {%- if g -%}
+      <section class="company" id="{{ c.name | slugify }}">
+        <header class="company-head">
+          <div><h2>{{ c.name }}</h2><p>{{ c.designation }}</p></div>
+          <div class="company-meta"><span>{{ c.period }}</span>{%- if c.link -%}<a href="{{ c.link }}" target="_blank" rel="noopener" aria-label="{{ c.name }} website">{% include ico.html n="arrow" %}</a>{%- endif -%}</div>
+        </header>
+        <div class="grid g2">
+          {%- for w in g.items -%}
+          <article class="card wcard">
+            {%- if w.image or w.video -%}
+            <div class="media">
+              {%- if w.image -%}<img src="{{ w.image | replace: '../', '/' | relative_url }}" alt="{{ w.title }}" loading="lazy">{%- endif -%}
+              {%- if w.video -%}<video controls preload="metadata" playsinline><source src="{{ w.video | replace: '../', '/' | relative_url }}" type="video/mp4">Your browser does not support the video tag.</video>{%- endif -%}
             </div>
-            <div class="company-period-wrapper">
-              <span class="company-period">{{ company_info.period }}</span>
-              {% if company_info.link %}
-                <a href="{{ company_info.link }}" target="_blank" rel="noopener noreferrer" class="company-visit-icon">
-                  <i class="fas fa-external-link-alt"></i>
-                </a>
-              {% endif %}
+            {%- endif -%}
+            <div class="wbody">
+              <div class="card-top"><span class="tag">{{ w.category }}</span><span class="dom">{{ w.domain }}</span></div>
+              <h3>{%- if w.link -%}<a href="{{ w.link }}" target="_blank" rel="noopener">{{ w.title }} {% include ico.html n="arrow" %}</a>{%- else -%}{{ w.title }}{%- endif -%}</h3>
+              <p>{{ w.description }}</p>
+              {%- if w.text -%}<div class="wtext">{{ w.text | markdownify }}</div>{%- endif -%}
+              <div class="chips">{%- for t in w.technologies -%}<span>{{ t }}</span>{%- endfor -%}</div>
             </div>
-          </div>
-          
-          <div class="projects-list">
-            {% for project in company_projects.items %}
-              {% if project.link %}
-                <a href="{{ project.link }}" target="_blank" rel="noopener noreferrer" class="project-card project-card-link">
-              {% else %}
-                <div class="project-card">
-              {% endif %}
-                
-                <div class="project-header">
-                  <div class="project-icon">
-                    {% case project.category %}
-                      {% when 'Generative AI' %}
-                        <i class="fas fa-brain"></i>
-                      {% when 'Product' %}
-                        <i class="fas fa-rocket"></i>
-                      {% when 'Audio Intelligence' %}
-                        <i class="fas fa-microphone"></i>
-                      {% when 'NLP' %}
-                        <i class="fas fa-language"></i>
-                      {% when 'Computer Vision' %}
-                        <i class="fas fa-eye"></i>
-                      {% when 'Forecasting' %}
-                        <i class="fas fa-chart-line"></i>
-                      {% when 'Recommendation System' %}
-                        <i class="fas fa-thumbs-up"></i>
-                      {% when 'Optimization' %}
-                        <i class="fas fa-cogs"></i>
-                      {% when 'Causality Analysis' %}
-                        <i class="fas fa-project-diagram"></i>
-                      {% when 'Speech Recognition' %}
-                        <i class="fas fa-volume-up"></i>
-                      {% when 'Data Visualization' %}
-                        <i class="fas fa-chart-bar"></i>
-                      {% when 'Reinforcement Learning' %}
-                        <i class="fas fa-robot"></i>
-                      {% else %}
-                        <i class="fas fa-star"></i>
-                    {% endcase %}
-                  </div>
-                  <h4 class="project-title">{{ project.title }}</h4>
-                  {% if project.link %}
-                    <div class="visit-icon">
-                      <i class="fas fa-external-link-alt"></i>
-                    </div>
-                  {% endif %}
-                </div>
-
-                {% if project.image or project.video %}
-                <div class="project-media">
-                  {% if project.image %}
-                    <img src="{{ project.image }}" alt="{{ project.title }} image" style="width: 100%; max-height: 300px; object-fit: cover; object-position: top; border-radius: 8px; margin-bottom: 15px; margin-top: 15px;">
-                  {% endif %}
-                  {% if project.video %}
-                    <video controls style="width: 100%; height: auto; border-radius: 8px; margin-bottom: 15px; margin-top: 15px;">
-                      <source src="{{ project.video }}" type="video/mp4">
-                      Your browser does not support the video tag.
-                    </video>
-                  {% endif %}
-                </div>
-                {% endif %}
-                
-                <p class="project-description">{{ project.description }}</p>
-                
-                {% if project.text %}
-                <div class="project-text">
-                  {{ project.text | markdownify }}
-                </div>
-                {% endif %}
-                
-                <div class="project-meta">
-                  <div class="meta-item">
-                    <strong>Category:</strong> <span>{{ project.category }}</span>
-                  </div>
-                  <div class="meta-item">
-                    <strong>Domain:</strong> <span>{{ project.domain }}</span>
-                  </div>
-                  <div class="meta-item">
-                    <strong>Technologies:</strong>
-                    <div class="tech-tags">
-                      {% for tech in project.technologies %}
-                        <span class="tech-tag">{{ tech }}</span>
-                      {% endfor %}
-                    </div>
-                  </div>
-                </div>
-              
-              {% if project.link %}
-                </a>
-              {% else %}
-                </div>
-              {% endif %}
-            {% endfor %}
-          </div>
+          </article>
+          {%- endfor -%}
         </div>
-      {% endif %}
-    {% endfor %}
+      </section>
+      {%- endif -%}
+    {%- endfor -%}
   </div>
 </div>
-
-<script>
-// Add scroll animations for cards
-document.addEventListener('DOMContentLoaded', function() {
-  // Animate project cards on scroll
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  };
-  
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, observerOptions);
-  
-  // Observe all project cards
-  document.querySelectorAll('.project-card').forEach(card => {
-    observer.observe(card);
-  });
-  
-  // Observe company groups
-  document.querySelectorAll('.timeline-company-group').forEach(group => {
-    observer.observe(group);
-  });
-});
-</script>

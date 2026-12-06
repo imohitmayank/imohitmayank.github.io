@@ -1,0 +1,142 @@
+// Long-form content (posts, about, generic pages), research, writing index,
+// tags, book and 404. Also a few utility classes still used inside post
+// markdown and element includes, so old content renders without Bootstrap.
+
+/* ---------- prose ---------- */
+.prose {
+  font-size: 17px;
+  line-height: 1.75;
+
+  h1, h2, h3, h4 { color: var(--text); line-height: 1.25; letter-spacing: -.02em; font-weight: 680; }
+  h3 { font-size: 21px; margin: 1.6em 0 .5em; }
+  h4 { font-size: 18px; margin: 1.4em 0 .4em; }
+  p, li { color: color-mix(in srgb, var(--text) 86%, var(--muted)); }
+  a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--accent); }
+  img { max-width: 100%; height: auto; border-radius: 10px; margin: 0 auto; }
+  img.emoji { display: inline; height: 1.1em; width: auto; margin: 0; border-radius: 0; vertical-align: -.15em; }
+  ul, ol { padding-left: 1.3em; }
+  li { margin: .3em 0; }
+
+  blockquote {
+    margin: 1.5em 0; padding: .4em 1.2em;
+    border-left: 3px solid var(--accent);
+    background: var(--surface); border-radius: 0 10px 10px 0;
+    p { color: var(--muted); margin: .5em 0; }
+  }
+
+  // Code: light "paper" blocks in both themes so the existing
+  // syntax-highlighting palette (autumn) stays readable.
+  pre, .highlight pre {
+    background: #f6f6f4; color: #1d1d1f;
+    border: 1px solid var(--line); border-radius: 10px;
+    font: 13.5px/1.6 var(--mono);
+    padding: 1em 1.25em; margin: 0 0 1.6em;
+    overflow: auto; max-width: 100%;
+  }
+  div.highlighter-rouge, figure.highlight { margin: 0 0 1.6em; }
+  div.highlighter-rouge pre, figure.highlight pre { margin: 0; }
+  :not(pre) > code {
+    font: .88em var(--mono);
+    background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--line); border-radius: 6px;
+    padding: .1em .4em;
+  }
+
+  table {
+    display: block; overflow-x: auto; margin: 1.5em 0;
+    border-collapse: collapse; font-size: 15px;
+    th, td { border: 1px solid var(--line); padding: 8px 14px; text-align: left; }
+    th { background: var(--surface-2); font-weight: 600; }
+  }
+
+  hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+}
+
+/* ---------- posts ---------- */
+.post-head { margin-bottom: 32px; }
+.post-head h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.12; margin: 0 0 16px; }
+.post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; color: var(--faint); font-size: 14px; }
+.post-meta .sep { opacity: .5; }
+.post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.prose .post-tags a, .post-tags a { text-decoration: none; }
+.pill {
+  display: inline-block; font-size: 12.5px; line-height: 1.4;
+  color: var(--muted); background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px;
+}
+a.pill:hover { color: var(--accent); border-color: var(--accent); }
+.post-comments { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
+
+/* ---------- utilities used inside content ---------- */
+.figure { margin: 1.8em 0; }
+.figure-img { margin-bottom: .6em; }
+.figure-caption { font-size: 14px; color: var(--faint); text-align: center; }
+.w-100 { width: 100%; }
+.img-fluid { max-width: 100%; height: auto; }
+.rounded { border-radius: 10px; }
+.text-muted { color: var(--faint) !important; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+.mt-1 { margin-top: .25rem; } .mt-3 { margin-top: 1rem; } .mt-5 { margin-top: 3rem; }
+.mb-1 { margin-bottom: .25rem; } .mb-5 { margin-bottom: 3rem; }
+.d-none { display: none; }
+.badge { display: inline-block; font-size: 12px; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); background: var(--surface-2); }
+.prose .btn { text-decoration: none; }
+
+/* ---------- writing index ---------- */
+.post-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.post-card { padding: 0; overflow: hidden; }
+.post-card .thumb { aspect-ratio: 2 / 1; }
+.post-card time { font: 500 12.5px var(--mono); color: var(--faint); }
+.post-card h3 { margin: 8px 0; }
+.post-card .chips { margin-top: auto; padding-top: 14px; }
+.list-tools { display: flex; gap: 10px; align-items: center; margin: 0 0 24px; }
+.search-box {
+  flex: 1; min-width: 0; height: 42px; padding: 0 14px;
+  font: inherit; font-size: 15px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+}
+.search-box:focus { outline: none; border-color: var(--accent); }
+#results-container { list-style: none; margin: 0 0 24px; padding: 0; }
+#results-container a, #results-container li { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--text); }
+
+/* ---------- research ---------- */
+.paper { display: grid; grid-template-columns: 240px 1fr; gap: 0; padding: 0; overflow: hidden; margin-bottom: 16px; }
+.paper .thumb { aspect-ratio: auto; height: 100%; min-height: 180px; border-bottom: 0; border-right: 1px solid var(--line); }
+.paper .pbody p { -webkit-line-clamp: unset; display: block; }
+
+/* ---------- tags ---------- */
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+.tag-group { padding: 24px 0; border-top: 1px solid var(--line); }
+.tag-group h2 { margin: 0 0 10px; font-size: 20px; }
+.tag-group ol { margin: 0; padding-left: 1.2em; }
+.tag-group li { margin: 6px 0; }
+.tag-group li small { color: var(--faint); margin-left: 6px; }
+
+/* ---------- book & resume embeds ---------- */
+.embed { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--surface); margin-top: 8px; }
+.embed-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.embed-head h2, .embed-head h4 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0; }
+.embed iframe { display: block; width: 100%; height: 80vh; min-height: 600px; border: 0; background: #fff; }
+.btn-sm { padding: 7px 12px; font-size: 13px; }
+
+/* ---------- 404 ---------- */
+.notfound { padding: 48px 0; text-align: center; }
+.notfound svg { max-width: 760px; width: 100%; margin: 0 auto; display: block; }
+.notfound h1 { margin: 16px 0 20px; font-size: 28px; }
+
+@media (max-width: 760px) {
+  .post-list { grid-template-columns: 1fr; }
+  .paper { grid-template-columns: 1fr; }
+  .paper .thumb { border-right: 0; border-bottom: 1px solid var(--line); aspect-ratio: 16 / 9; min-height: 0; }
+}
+.resume-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- project card (div with overlay link, so it can hold a second link) ---------- */
+.pcard { position: relative; }
+.pcard .card-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+div.pcard:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
+.store-link { position: relative; z-index: 2; align-self: flex-start; margin-top: 12px; font-size: 13.5px; font-weight: 550; color: var(--accent); }
+.store-link:hover { text-decoration: underline; }
+.prose a.pill { text-decoration: none; }
