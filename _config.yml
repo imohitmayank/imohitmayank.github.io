@@ -1,7 +1,7 @@
 ### Site Settings ###
 title               : Mohit Mayank
 description         : >-
-                      Lead Data Scientist :bowtie: | AI/ML Researcher | Creator of MyLabStory & Jaal | Author of "Lazy Data Science Guide" | TCS SuperCoder 2019
+                      Senior Manager, AI at Loopio | AI/ML Researcher | Creator of MyLabStory & Jaal | Author of "A Lazy Data Science Guide"
 baseurl             : ""                     # Change to empty quotes if you are hosting your site at <your-username>.github.io directly
 repository          : imohitmayank/imohitmayank     # Change to <your-username>/<your-username>.github.io (or remove it if you don't need remote projects)
 # remote_theme        : YoussefRaafatNasry/portfolYOU
@@ -11,6 +11,7 @@ repository          : imohitmayank/imohitmayank     # Change to <your-username>/
 plugins:
   # - jemoji
   - jekyll-feed
+  - jekyll-redirect-from
 
 avatar: "/img/website_thumbnail.png"
 

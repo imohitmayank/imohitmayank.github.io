@@ -1,3 +1,6 @@
 ---
 ---
-@import "portfolYOU";
+@font-face{font-family:"Inter";src:url("{{ '/assets/fonts/inter-latin-wght-normal.woff2' | relative_url }}") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("{{ '/assets/fonts/jetbrains-mono-latin-wght-normal.woff2' | relative_url }}") format("woff2");font-weight:100 800;font-display:swap}
+
+@import "site", "content", "autumn", "404";

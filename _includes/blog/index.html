@@ -1,7 +1,12 @@
-<div class="card-group mt-2">
+<header class="page-head">
+  <h1>Writing</h1>
+  <p>Articles on language models, knowledge graphs, explainable AI and more</p>
+</header>
 
-  {% for post in site.posts %}
+{% include blog/search.html %}
+
+<div class="post-list" id="postList">
+  {%- for post in site.posts -%}
     {% include blog/post-card.html %}
-  {% endfor %}
-  
+  {%- endfor -%}
 </div>

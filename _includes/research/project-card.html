@@ -1,21 +1,11 @@
-<div class="wow animated fadeIn" data-wow-delay=".15s">
-  <a href="{{ project_url }}" class="project card text-dark">
-    {%- if project_img -%}
-    <img id="{{ project_id }}-img" class="card-img-top" src="{{ project_img }}" alt="{{ project_name }}" />
-    {%- endif -%}
-    <div class="card-body">
-      <h5 id="{{ project_id }}-name" class="card-title">
-          {%- if project_type == "remote" -%}
-          <i class="fab fa-github" data-toggle="tooltip" data-placement="bottom" data-delay="250" title="GitHub Repository"></i> |&nbsp;
-          {%- endif -%}
-        {{ project_name }}
-      </h5>
-      <p id="{{ project_id }}-desc" class="card-text">{{ project_desc }}</p>
-      <p id="{{ project_id }}-tools" class="card-text">
-        {%- for tool in project_tools -%}
-        <span class="badge badge-pill text-primary border border-primary ml-1">{{ tool }}</span>
-        {%- endfor -%}
-      </p>
-    </div>
-  </a>
-</div>
+<a href="{{ project_url }}" class="card pcard paper" id="{{ project_id }}" target="_blank" rel="noopener">
+  <div class="thumb">
+    {%- if project_img -%}<img id="{{ project_id }}-img" src="{{ project_img | replace: '../', '/' | relative_url }}" alt="{{ project_name }}" loading="lazy">
+    {%- else -%}<div class="thumb-ph">{{ project_name | slice: 0, 1 }}</div>{%- endif -%}
+  </div>
+  <div class="pbody">
+    <h3 id="{{ project_id }}-name">{% if project_type == "remote" %}{% include ico.html n="github" %} {% endif %}{{ project_name }} {% include ico.html n="arrow" %}</h3>
+    <p id="{{ project_id }}-desc">{{ project_desc }}</p>
+    <div id="{{ project_id }}-tools" class="chips">{%- for tool in project_tools -%}<span>{{ tool }}</span>{%- endfor -%}</div>
+  </div>
+</a>

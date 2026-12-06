@@ -1,41 +1,42 @@
 - title: Senior Manager, AI @ Loopio
   from: Jan, 2026
   to: Present
-  description: Leading the AI team on Response Intelligence—enterprise RAG, agentic memory, knowledge maintenance agents, and AI evaluation infrastructure.
+  description: "Leading the AI team on Response Intelligence and setting the technical direction for agents and long-term memory: agentic RAG, agentic memory on knowledge graphs, the Librarian Agent, and AI evaluation infrastructure."
 
-- title: Lead AI Engineer @ O.XYZ
+- title: Head of AI @ O.XYZ
   from: Sept, 2024
   to: Aug, 2025
   description: Building world's fastest AI search engine, secure voice-based authentication, AI-powered marketing solution and more.
 
 - title: Lead Data Scientist @ Outplay
   from: Nov, 2021
-  to: Sept, 2024
+  to: Aug, 2024
   description: Leading AI team to create features that enhance the sales engagement experience
 
 - title: Senior Data Scientist @ AlgoAnalytics
-  from: April, 2021
+  from: March, 2021
   to: Oct, 2021
   description: Creating intelligent AI solutions for Retail, Banking, Healthcare and other domains.
   
 - title: Data Scientist @ Tata Research (TCS)
-  from: 2016
-  to: March, 2021
+  from: Aug, 2016
+  to: Feb, 2021
   description: Part of Cognitive solutions teams tasked with solving business solution by creating data science solutions.
-
-- title: Research Intern @ Centre for Development in Advanced Computing (CDAC)
-  location: Pune
-  from: 2016
-  to: 2016
-  description: Design and develop IoT speech recognition engine in Indian languages and deploy it on low-power hardware as a low-cost solution for the rural population
 
 - title: Software Intern @ Littlebox
   location: Bangalore
-  from: 2016
-  to: 2016
+  from: Dec, 2015
+  to: Jan, 2016
+  description: Built native Android screens for a school and parent app, including instant contact search and an add-student flow, using Fragments and MVP clean architecture. Also fixed bugs in onboarding, signup and chat.
+
+- title: Research Intern @ Centre for Development in Advanced Computing (CDAC)
+  location: Pune
+  from: 2015
+  to: 2015
+  description: Design and develop IoT speech recognition engine in Indian languages and deploy it on low-power hardware as a low-cost solution for the rural population
 
 - title: Student @ Pune University
-  locaton: Pune
+  location: Pune
   from: 2012
   to: 2016
   description: Bachelor of Engineering (B.E.), Electronics and Telecommunication

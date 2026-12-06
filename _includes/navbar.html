@@ -1,66 +1,18 @@
-<nav class="navbar navbar-expand-lg navbar-light">
-
-  <a class="navbar-brand" href="{{ site.baseurl }}/"><h5><b>{{ site.title }}</b></h5></a>
-
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-  </button>
-
-  <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-    <div class="navbar-nav ml-auto">
-
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="{{ site.baseurl }}/"><img src="{{ '/img/avatar.jpg' | relative_url }}" alt=""><span>{{ site.title }}</span></a>
+    <nav class="nav" aria-label="Main">
+      <div class="nav-links" id="navLinks">
       {%- assign html_pages = site.html_pages | sort: 'weight' -%}
-      {%- assign filtered_pages = "" | split: "" -%}
-
-      {%- for html_page in html_pages -%} 
-
-        {%- assign exclude = false -%}
-
-        {%- for exclude_path in site.nav_exclude -%}
-
-          {%- if exclude_path == html_page.path -%}
-            {%- assign exclude = true -%}
-            {%- break -%}
-          {%- elsif exclude_path contains '**' -%}
-            {%- assign match = exclude_path | remove: '**' -%}
-            {%- if html_page.path contains match -%}
-              {%- assign exclude = true -%}
-              {%- break -%}
-            {%- endif -%}
-          {%- endif -%}
-
-        {%- endfor -%}
-
-        {%- unless exclude -%}
-          {%- assign filtered_pages = filtered_pages | push: html_page -%}
-        {%- endunless -%}
-
+      {%- for p in html_pages -%}
+        {%- if p.weight and p.title -%}{%- unless site.nav_exclude contains p.path -%}
+          {%- if p.external_url -%}{%- assign url = p.external_url -%}{%- else -%}{%- assign url = p.url | relative_url -%}{%- endif -%}
+          <a class="nav-link {% if page.url contains p.url %}active{% endif %}" href="{{ url }}">{{ p.title }}</a>
+        {%- endunless -%}{%- endif -%}
       {%- endfor -%}
-
-      {% for html_page in filtered_pages %}  
-
-        {%- if page.url contains html_page.url -%}
-          {%- assign active_status = "active" -%}
-        {%- else -%}
-          {%- assign active_status = "" -%}
-        {%- endif -%}
-
-        {%- if html_page.external_url -%}
-          {%- assign url = html_page.external_url -%}
-        {%- else -%}
-          {%- assign url = html_page.url | relative_url -%}
-        {%- endif -%}
-
-        <a class="nav-item nav-link {{ active_status }}" href="{{ url }}">{{ html_page.title }}</a>
-
-      {% endfor %}
-
-      <!-- Theme Toggle Button -->
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle dark/light mode">
-        <i class="fas fa-moon" id="themeIcon"></i>
-      </button>
-
-    </div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle dark/light mode"><span class="ic-moon">{% include ico.html n="moon" %}</span><span class="ic-sun">{% include ico.html n="sun" %}</span></button>
+      <button class="theme-toggle menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">{% include ico.html n="menu" %}</button>
+    </nav>
   </div>
-
-</nav>
+</header>

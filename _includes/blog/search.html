@@ -1,25 +1,20 @@
-<!-- Simple-Jekyll-Search https://github.com/christian-fei/Simple-Jekyll-Search -->
-
-<div class="input-group mt-5 px-3">
-  <input id="search-input" type="text" class="form-control search-box" placeholder="Search posts..">
-  <div class="input-group-append">
-    <span class="input-group-text border border-primary bg-primary text-white">
-      <i class="fas fa-search"></i>
-    </span>
-  </div>
-  <button class="btn btn-outline-primary ml-1" onclick="location.href = '{{ '/blog/tags' | relative_url }}';">
-    <i class="fas fa-tags"></i>
-  </button>
+<div class="list-tools">
+  <input id="search-input" type="search" class="search-box" placeholder="Search posts.." aria-label="Search posts">
+  <a class="btn" href="{{ '/blog/tags' | relative_url }}">{% include ico.html n="tag" %} Tags</a>
 </div>
-<ul class="px-3" id="results-container"></ul>
-
-<script src="https://cdn.rawgit.com/christian-fei/Simple-Jekyll-Search/master/dest/simple-jekyll-search.min.js"></script>
+<p id="no-results" class="text-muted" hidden>No results found</p>
 <script>
-  var sjs = SimpleJekyllSearch({
-        searchInput: document.getElementById('search-input'),
-        resultsContainer: document.getElementById('results-container'),
-        searchResultTemplate: '<a href="{url}" class="list-group-item list-group-item-action">{title}</a>',
-        noResultsText: '<li class="list-group-item">No results found</li>',
-        json: '{{ '/search.json' | relative_url }}'
-      })
+  (function () {
+    var input = document.getElementById('search-input');
+    var cards = document.querySelectorAll('#postList [data-search]');
+    var empty = document.getElementById('no-results');
+    input.addEventListener('input', function () {
+      var q = input.value.trim().toLowerCase(), shown = 0;
+      cards.forEach(function (c) {
+        var hit = !q || c.getAttribute('data-search').indexOf(q) !== -1;
+        c.hidden = !hit; if (hit) shown++;
+      });
+      empty.hidden = shown !== 0;
+    });
+  })();
 </script>

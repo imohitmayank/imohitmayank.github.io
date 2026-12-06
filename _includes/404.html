@@ -2,13 +2,16 @@
 
 <!-- 404 page by https://codepen.io/gxash/pen/rrJYwm -->
 
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 {% include head.html %}
 
-<body class="container">
+<body>
+  {% include icons.html %}
+  {% include navbar.html %}
+  <main class="wrap">
 
-  <div class="wrapper p-5 text-center">
+  <div class="notfound">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
   
       <g id="Layer_12 yellow-back-fig" data-name="Layer 12">
@@ -130,10 +133,13 @@
   
     </svg>
   
-    <h3>Page not Found!</h3>
-    <a class="btn btn-outline-primary mt-1" href="{{ site.baseurl }}/">Go Back Home</a>
+    <h1>Page not Found!</h1>
+    <a class="btn btn-primary" href="{{ site.baseurl }}/">Go Back Home</a>
   
   </div>
+  </main>
+  {% include footer.html %}
+  <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
 </body>
 
 </html>

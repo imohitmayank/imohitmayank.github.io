@@ -1,26 +1,18 @@
-<div class="wow animated fadeIn" data-wow-delay=".15s">
-  <a href="{{ project_url }}" class="project card text-dark text-decoration-none h-100">
-    {%- if project_img -%}
-    <div class="card-img-wrapper">
-      <img id="{{ project_id }}-img" class="card-img-top" src="{{ project_img }}" alt="{{ project_name }}" />
-    </div>
-    {%- endif -%}
-    <div class="card-body d-flex flex-column">
-      <h5 id="{{ project_id }}-name" class="card-title mb-3">
-          {%- if project_type == "remote" -%}
-          <i class="fab fa-github me-2" data-toggle="tooltip" data-placement="bottom" data-delay="250" title="GitHub Repository"></i>
-          {%- endif -%}
-        {{ project_name }}
-      </h5>
-      <p id="{{ project_id }}-desc" class="card-text flex-grow-1 mb-3 project-description" 
-         data-toggle="tooltip" 
-         data-placement="bottom" 
-         title="{{ project_desc }}">{{ project_desc }}</p>
-      <div id="{{ project_id }}-tools" class="card-text">
-        {%- for tool in project_tools -%}
-        <span class="badge me-1 mb-1">{{ tool }}</span>
-        {%- endfor -%}
-      </div>
-    </div>
-  </a>
+{%- comment -%}
+  Project card. Expects: project_url, project_img, project_name, project_desc,
+  project_tools, project_id, project_type ("local" or "remote"), and optionally
+  project_store (an App Store link shown under the description).
+{%- endcomment -%}
+<div class="card pcard" id="{{ project_id }}">
+  <a class="card-link" href="{{ project_url }}" target="_blank" rel="noopener" aria-label="{{ project_name }}"></a>
+  <div class="thumb">
+    {%- if project_img -%}<img id="{{ project_id }}-img" src="{{ project_img | replace: '../', '/' | relative_url }}" alt="{{ project_name }}" loading="lazy">
+    {%- else -%}<div class="thumb-ph">{{ project_name | slice: 0, 1 }}</div>{%- endif -%}
+  </div>
+  <div class="pbody">
+    <h3 id="{{ project_id }}-name">{% if project_type == "remote" %}{% include ico.html n="github" %} {% endif %}{{ project_name }} {% include ico.html n="arrow" %}</h3>
+    <p id="{{ project_id }}-desc" title="{{ project_desc | escape }}">{{ project_desc }}</p>
+    {%- if project_store -%}<a class="store-link" href="{{ project_store }}" target="_blank" rel="noopener">Download on the App Store {% include ico.html n="arrow" %}</a>{%- endif -%}
+    <div id="{{ project_id }}-tools" class="chips">{%- for tool in project_tools -%}<span>{{ tool }}</span>{%- endfor -%}</div>
+  </div>
 </div>

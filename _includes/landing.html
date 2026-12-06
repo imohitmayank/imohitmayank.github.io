@@ -1,108 +1,90 @@
-<div class="row justify-content-center align-items-center p-4 landing-container">
-  <!-- Centered text content -->
-  <div class="col-12 text-center mt-4 landing-text-section">
-    <div class="landing-intro">
-      <h1 class="landing-greeting">Hi, I am</h1>
-      <div class="dynamic-title-container">
-        <h1 class="dynamic-title">
-          <span id="dynamic-role" class="dynamic-role"></span>
-        </h1>
-      </div>
-      <div class="experience-text">
-        <h2 class="experience-text-heading">with battle-tested experience in</h2>
-        <div class="dynamic-skills-container">
-          <h2 class="dynamic-skills">
-            <span id="dynamic-skill" class="dynamic-skill"></span>
-          </h2>
-        </div>
-      </div>
+{%- assign companies = site.data.company-info | sort: 'order' -%}
+{%- assign works = site.data.work-timeline -%}
+{%- assign loopio = works | where: 'company', 'Loopio' -%}
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow"><span class="dot"></span> {{ companies[0].designation }} · {{ companies[0].name }}</p>
+    <p class="hero-hi">Hi, I am</p>
+    <h1 class="hero-name">Mohit Mayank</h1>
+    <p class="hero-lead">AI leader and engineer with 10+ years of taking AI from research to production, across language models, agents, knowledge graphs, voice and recommendation systems. I also publish research, teach and build open source.</p>
+    <p class="hero-rotor" aria-live="off"><span id="dynamic-role" class="rotor-a"></span><span class="rotor-mid"> with battle-tested experience in </span><span id="dynamic-skill" class="rotor-b"></span><span class="caret"></span></p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="{{ '/work/' | relative_url }}">View my work {% include ico.html n="arrow" %}</a>
+      <a class="btn" href="{{ '/resume.pdf' | relative_url }}" target="_blank">{% include ico.html n="download" %} Resume</a>
+      <a class="btn" href="https://topmate.io/mohit_mayank" target="_blank" rel="noopener">{% include ico.html n="calendar" %} Book a 1:1</a>
     </div>
   </div>
-</div>
+  <div class="hero-photo"><img src="{{ '/img/avatar.jpg' | relative_url }}" alt="Mohit Mayank"></div>
+</section>
 
-<!-- Auto-scrolling text script -->
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const roles = [
-      'AI Engineer 🤖',
-      'Gamer 🎮',
-      'Researcher 🔬',
-      'Code Wizard ✨',
-      'Tech Blogger 📝',
-      'Lecturer 🎓'
-    ];
+<section class="facts">
+  <div><b>10+</b><span>years in AI/ML</span></div>
+  <div><b>{{ companies.size }}</b><span>organizations</span></div>
+  <div><b>{{ works.size }}</b><span>products and systems built</span></div>
+  <div><b>{{ site.research.size }}</b><span>research papers</span></div>
+  <div><b>{{ site.posts.size }}</b><span>technical articles</span></div>
+</section>
 
-    const skills = [
-      'Large Language Models 🧠',
-      'Debugging at 3 AM 🌙',
-      'Deep Learning 🧮',
-      'Turning Coffee into Code ⚡',
-      'Multi-Modal AI 🎨',
-      'Knowledge Graphs 📚',
-    ];
+<section class="block">
+  <header class="block-head"><h2>Currently at Loopio</h2><a class="more" href="{{ '/work/' | relative_url }}#loopio">All work {% include ico.html n="arrow" %}</a></header>
+  <p class="block-sub">{{ site.data.timeline[0].description }}</p>
+  <div class="grid g2">
+    {%- for w in loopio -%}
+    <a class="card tilt" href="{{ w.link }}" target="_blank" rel="noopener">
+      <div class="card-top"><span class="tag">{{ w.domain }}</span>{% include ico.html n="arrow" %}</div>
+      <h3>{{ w.title }}</h3>
+      <p>{{ w.description }}</p>
+      <div class="chips">{%- for t in w.technologies limit: 4 -%}<span>{{ t }}</span>{%- endfor -%}</div>
+    </a>
+    {%- endfor -%}
+  </div>
+</section>
 
-    const roleElement = document.getElementById('dynamic-role');
-    const skillElement = document.getElementById('dynamic-skill');
+<section class="block">
+  <header class="block-head"><h2>Career</h2></header>
+  <ol class="career">
+    {%- for t in site.data.timeline -%}
+    <li{% if t.to == "Present" %} class="now"{% endif %}>
+      <span class="career-node" aria-hidden="true"></span>
+      <div class="career-when">{{ t.from }} – {{ t.to }}</div>
+      <div class="career-what"><h3>{{ t.title }}</h3><p>{{ t.description }}</p></div>
+    </li>
+    {%- endfor -%}
+  </ol>
+</section>
 
-    let currentRoleIndex = 0;
-    let currentSkillIndex = 0;
+<section class="block">
+  <header class="block-head"><h2>Built and shipped</h2><a class="more" href="{{ '/projects/' | relative_url }}">All projects {% include ico.html n="arrow" %}</a></header>
+  {%- assign picks = "MyLabStory,Jaal,Sankshep,A Lazy Guide to Data Science" | split: "," -%}
+  <div class="grid g4">
+    {%- for n in picks -%}
+      {%- assign pr = site.projects | where: 'name', n | first -%}
+      {%- if pr -%}
+      <a class="card pcard" href="{% if pr.external_url %}{{ pr.external_url }}{% else %}{{ pr.url | relative_url }}{% endif %}" target="_blank" rel="noopener">
+        {%- if pr.image -%}<div class="thumb"><img src="{{ pr.image | replace: '../', '/' | relative_url }}" alt="" loading="lazy"></div>{%- endif -%}
+        <div class="pbody"><span class="tag">{{ pr.category }}</span><h3>{{ pr.name }}</h3><p>{{ pr.description }}</p></div>
+      </a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
 
-    function typeWriter(element, text, callback) {
-      // Split text into an array that properly handles emojis and Unicode characters
-      const chars = [...text];
-      let i = 0;
-      element.textContent = '';
-
-      function type() {
-        if (i < chars.length) {
-          element.textContent += chars[i];
-          i++;
-          setTimeout(type, 100); // Typing speed
-        } else {
-          setTimeout(callback, 2000); // Pause before next cycle
-        }
-      }
-      type();
-    }
-
-    function eraseText(element, callback) {
-      let text = element.textContent;
-      // Split text into an array that properly handles emojis and Unicode characters
-      const chars = [...text];
-      let i = chars.length;
-
-      function erase() {
-        if (i > 0) {
-          i--;
-          element.textContent = chars.slice(0, i).join('');
-          setTimeout(erase, 50); // Erasing speed
-        } else {
-          setTimeout(callback, 500); // Pause before typing next
-        }
-      }
-      erase();
-    }
-
-    function cycleRoles() {
-      typeWriter(roleElement, roles[currentRoleIndex], function () {
-        eraseText(roleElement, function () {
-          currentRoleIndex = (currentRoleIndex + 1) % roles.length;
-          cycleRoles();
-        });
-      });
-    }
-
-    function cycleSkills() {
-      typeWriter(skillElement, skills[currentSkillIndex], function () {
-        eraseText(skillElement, function () {
-          currentSkillIndex = (currentSkillIndex + 1) % skills.length;
-          cycleSkills();
-        });
-      });
-    }
-
-    // Start the cycles with a slight delay between them
-    cycleRoles();
-    setTimeout(cycleSkills, 1000);
-  });
-</script>
+<section class="block two-col">
+  <div>
+    <header class="block-head"><h2>Research</h2></header>
+    <ul class="rows">
+      {%- for r in site.research -%}
+      <li><a href="{{ r.external_url | default: r.url }}" target="_blank" rel="noopener"><span>{{ r.name }}</span>{% include ico.html n="arrow" %}</a></li>
+      {%- endfor -%}
+    </ul>
+  </div>
+  <div>
+    <header class="block-head"><h2>Writing</h2><a class="more" href="{{ '/blog/' | relative_url }}">All articles {% include ico.html n="arrow" %}</a></header>
+    <ul class="rows">
+      {%- for p in site.posts limit: 4 -%}
+      {%- if p.external_url -%}{%- assign p_url = p.external_url -%}{%- else -%}{%- assign p_url = p.url | relative_url -%}{%- endif -%}
+      <li><a href="{{ p_url }}"{% if p.external_url %} target="_blank" rel="noopener"{% endif %}><span>{{ p.title }}</span><time>{{ p.date | date: "%b %Y" }}</time></a></li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
