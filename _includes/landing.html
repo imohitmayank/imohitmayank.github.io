@@ -82,7 +82,8 @@
     <header class="block-head"><h2>Writing</h2><a class="more" href="{{ '/blog/' | relative_url }}">All articles {% include ico.html n="arrow" %}</a></header>
     <ul class="rows">
       {%- for p in site.posts limit: 4 -%}
-      <li><a href="{{ p.url | relative_url }}"><span>{{ p.title }}</span><time>{{ p.date | date: "%b %Y" }}</time></a></li>
+      {%- if p.external_url -%}{%- assign p_url = p.external_url -%}{%- else -%}{%- assign p_url = p.url | relative_url -%}{%- endif -%}
+      <li><a href="{{ p_url }}"{% if p.external_url %} target="_blank" rel="noopener"{% endif %}><span>{{ p.title }}</span><time>{{ p.date | date: "%b %Y" }}</time></a></li>
       {%- endfor -%}
     </ul>
   </div>

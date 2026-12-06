@@ -3,12 +3,12 @@
 {%- else -%}
   {%- assign post_url = post.url | relative_url -%}
 {%- endif -%}
-<a href="{{ post_url }}" class="card pcard post-card" data-search="{{ post.title | downcase | escape }} {{ post.tags | join: ' ' | downcase | escape }}">
+<a href="{{ post_url }}"{% if post.external_url %} target="_blank" rel="noopener"{% endif %} class="card pcard post-card" data-search="{{ post.title | downcase | escape }} {{ post.tags | join: ' ' | downcase | escape }}">
   {%- if post.image -%}
   <div class="thumb"><img id="{{ post.title | slugify }}-img" src="{{ post.image | strip | relative_url }}" alt="{{ post.title | escape }}" loading="lazy"></div>
   {%- endif -%}
   <div class="pbody">
-    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date_to_long_string }}</time>
+    <div class="pmeta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date_to_long_string }}</time>{%- if post.external_url -%}<span class="src">{{ post.publication | default: "Medium" }} ↗</span>{%- endif -%}</div>
     <h3>{{ post.title }}</h3>
     <p>
       {%- if post.description -%}

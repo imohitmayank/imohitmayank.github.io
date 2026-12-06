@@ -89,6 +89,8 @@ a.pill:hover { color: var(--accent); border-color: var(--accent); }
 .post-card { padding: 0; overflow: hidden; }
 .post-card .thumb { aspect-ratio: 2 / 1; }
 .post-card time { font: 500 12.5px var(--mono); color: var(--faint); }
+.post-card .pmeta { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.post-card .src { font: 500 12px var(--mono); color: var(--accent); white-space: nowrap; }
 .post-card h3 { margin: 8px 0; }
 .post-card .chips { margin-top: auto; padding-top: 14px; }
 .list-tools { display: flex; gap: 10px; align-items: center; margin: 0 0 24px; }
