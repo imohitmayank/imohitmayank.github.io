@@ -8,6 +8,7 @@
   position_x: 20
   position_y: 8
   link: "https://loopio.com/platform/confident-answers/"
+  image: "../img/work-timeline/loopio_agentic_rag.webp"
 
 - title: "Agentic Memory using Knowledge Graphs"
   description: "Enterprise-grade knowledge layer that gives AI systems persistent, structured, and contextual memory by transforming unstructured organizational content into a Factual Knowledge Base (FKB) powered by knowledge graphs."
@@ -19,6 +20,7 @@
   position_x: 28
   position_y: 18
   link: "https://loopio.com"
+  image: "../img/work-timeline/loopio_agentic_memory.webp"
 
 - title: "Librarian Agent"
   description: "AI agent that continuously maintains enterprise knowledge hygiene by detecting duplicates, conflicting, and stale information, reasoning over evidence, and guiding users through human-in-the-loop resolution workflows."
@@ -30,6 +32,7 @@
   position_x: 15
   position_y: 28
   link: "https://loopio.com"
+  image: "../img/work-timeline/loopio_librarian_agent.webp"
 
 - title: "Agentic AI Evaluation Platform"
   description: "Agentic evaluation platform that every model, prompt and retrieval change must pass before release. It automates the lifecycle of enterprise AI experiments, from dataset and metric selection to execution, LLM-as-judge scoring for groundedness and citation accuracy, tracing, reporting and regression gates in CI, turning weeks of manual evaluation into hours."
@@ -41,6 +44,7 @@
   position_x: 32
   position_y: 38
   link: "https://loopio.com"
+  image: "../img/work-timeline/loopio_evaluation.webp"
 
 - title: "OriginStudio - Vibe Coding Tool"
   description: "Web based Vibe Coding tool that lets you create production ready projects with FE/BE from scratch with MCP integration. Like Cursor, v0 and Lovable"
@@ -171,6 +175,7 @@
   technologies: ["Wav2Vec2", "HuBERT", "WordBoost", "Custom Vocabulary", "Websocket"]
   position_x: 65
   position_y: 45
+  image: "../img/work-timeline/outplay_transcription_wav2vec2.png"
 
 - title: "Sales GPT"
   description: "Training and Deploying inhouse LLMs to make it more domain aware for Sales related downstream tasks. Explored 3rd party models like GPT-4 for evaluation"
@@ -181,6 +186,7 @@
   technologies: ["GPT4", "ChatGPT", "LLaMA", "Quantization", "QLoRA", "Flash Attention", "LangChain"]
   position_x: 95
   position_y: 65
+  image: "../img/work-timeline/outplay_sales_gpt.jpg"
 
 - title: "Voice Cloning"
   description: "Inhouse models to support creation of fast and accurate voice clones of Non-Western voices with very few examples or with fine-tuning approach"
@@ -191,6 +197,7 @@
   technologies: ["XTTSv2", "tortoise-tts", "Transformers", "Quantization", "LoRA"]
   position_x: 70
   position_y: 75
+  image: "../img/work-timeline/outplay_voice_cloning_tts.png"
 
 - title: "Resolution Notes Mining"
   description: "Mine L1/L2/L3's alert resolution notes to generate rules to automate frequently occurring errors"
@@ -211,6 +218,7 @@
   technologies: ["Time series forecasting", "ARIMA", "Holt Winters", "HTS"]
   position_x: 40
   position_y: 85
+  image: "../img/17Tw4AOnlo_VtTbLGdEOXDQ.png"
 
 - title: "Enterprise Sales"
   description: "Hybrid recommendation system to generate B2B suggestions for company's Sales team with major focus on accuracy and explainability"
@@ -231,6 +239,7 @@
   technologies: ["Ranking algorithms", "Multi-objective optimization", "Resource allocation"]
   position_x: 50
   position_y: 55
+  image: "../img/work-timeline/tcs_expert_assignment_ranking.jpeg"
 
 - title: "Personalized Pricing Model"
   description: "Find optimal Batch analytics pricing by minimizing jobs in analysis with minimum adverse effect on SLA prediction accuracy"
@@ -291,6 +300,7 @@
   technologies: ["Chatbot", "Question and Answer identification"]
   position_x: 60
   position_y: 85
+  image: "../img/1R1HRk-lpEcHaFz2fiiCC3Q.jpeg"
 
 - title: "Indian Companies Knowledge Graph"
   description: "Create a KG containing the enterprise-level details for Indian companies (like Crunchbase); analyze graph to find similar company and recommend potential acquisitions and investments"
@@ -301,6 +311,7 @@
   technologies: ["Knowledge Graphs", "Recommendation System", "Information Extraction"]
   position_x: 85
   position_y: 75
+  image: "../img/work-timeline/algo_companies_kg.png"
 
 - title: "Social Media Trend Analyzer"
   description: "Analyze the trend of product, person or any entity on Social media like Twitter"
@@ -321,5 +332,6 @@
   technologies: ["Speech Recognition", "IoT", "Indian languages"]
   position_x: 75
   position_y: 5
+  image: "../img/work-timeline/cdac_speech_recognition.png"
 
 
