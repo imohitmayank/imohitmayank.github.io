@@ -44,7 +44,9 @@
   <title>{{ site.title }}</title>
   <meta name="description" content="{{ site.description | escape }}">
   {% endif %}
-  <link rel="shortcut icon" type="image/x-icon" href="{{ '/assets/favicon.ico' | relative_url }}">
+  <link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}?v=2" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}?v=2">
+  <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}?v=2">
 
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}" type="text/css">
 
