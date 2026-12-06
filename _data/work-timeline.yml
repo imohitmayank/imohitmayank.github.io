@@ -1,8 +1,8 @@
-- title: "Enterprise RAG at Scale"
-  description: "Millisecond-latency enterprise RAG system that serves thousands of customers and millions of requests every month, automatically generating answers grounded in each organization's proprietary knowledge."
+- title: "Agentic RAG at Scale"
+  description: "Millisecond-latency agentic RAG system that serves thousands of customers and millions of requests every month, generating answers grounded in each organization's own knowledge through agentic retrieval, learned reranking and query planning."
   company: "Loopio"
   category: "Generative AI"
-  domain: "Enterprise RAG / Search"
+  domain: "Agentic RAG / Search"
   time_period: "Jan 2026 - Present"
   technologies: ["Agentic Retrieval", "Learned Reranking", "Query Planning", "Retrieval Optimization", "High-Throughput Inference"]
   position_x: 20
@@ -32,12 +32,12 @@
   link: "https://loopio.com"
 
 - title: "Agentic AI Evaluation Platform"
-  description: "Agentic evaluation platform that automates the lifecycle of enterprise AI experiments—from dataset and metric selection to model execution, evaluation, tracing, and reporting—turning weeks of manual evaluation into hours."
+  description: "Agentic evaluation platform that every model, prompt and retrieval change must pass before release. It automates the lifecycle of enterprise AI experiments, from dataset and metric selection to execution, LLM-as-judge scoring for groundedness and citation accuracy, tracing, reporting and regression gates in CI, turning weeks of manual evaluation into hours."
   company: "Loopio"
   category: "Generative AI"
   domain: "AI Evaluation / MLOps"
   time_period: "Jan 2026 - Present"
-  technologies: ["Agent Evaluation", "Experiment Orchestration", "LLM-as-a-Judge", "Evaluation Pipelines", "Observability", "Reproducible AI"]
+  technologies: ["Agent Evaluation", "Experiment Orchestration", "LLM-as-a-Judge", "Regression Gates", "Evaluation Pipelines", "Observability", "Reproducible AI"]
   position_x: 32
   position_y: 38
   link: "https://loopio.com"
